@@ -21,7 +21,9 @@ async function getPokemon(name) {
     return await response.json();
 
 }
-
+function total(data) {
+  return data.stats.reduce((sum, stat) => sum + stat.base_stat, 0);
+}
 function addBattle(a,b) {
     const aTotal = total(a);
     const bTotal = total(b);
@@ -29,7 +31,7 @@ function addBattle(a,b) {
     battle.class = 'battle';
     const result = document.createElement('h2');
     result.textContent = aTotal === bTotal ? "It's a tie!!" :
-        `${atotal > bTotal ? a.name : b.name} wins!!`;
+        `${aTotal > bTotal ? a.name : b.name} wins!!`;
     battle.appendChild(result);
     const fighters = document.createElement('div');
     fighters.className = 'fighters';
