@@ -15,7 +15,7 @@ async function getPokemon(name) {
     const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`
     );
     if (!response.ok) {
-        message.textContent = 'Could not find ${name}.  Try another character.';
+        message.textContent = `Could not find ${name}. Try another character.`
         return null;
     }
     return await response.json();
@@ -28,7 +28,7 @@ function addBattle(a,b) {
     const aTotal = total(a);
     const bTotal = total(b);
     const battle = document.createElement('article');
-    battle.class = 'battle';
+    battle.className = 'battle';
     const result = document.createElement('h2');
     result.textContent = aTotal === bTotal ? "It's a tie!!" :
         `${aTotal > bTotal ? a.name : b.name} wins!!`;
