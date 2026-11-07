@@ -9,10 +9,19 @@
 <bod>
     <main>
         <h1>Pokemon Battles</h1>
-        <form id="battle-form"
-            <label>First Pokemon <input id="first" name="first" type="text"></label>
-            <label>Second Pokemon <input id="second" name="second" type="text"></label>
-            <button type="submit">Battle!!!</button>
+        <form id="battle-form">
+        <label for="first">
+        First Pokemon
+        <input id="first" name="first" type="text">
+    </label>
+
+    <label for="second">
+        Second Pokemon
+        <input id="second" name="second" type="text">
+    </label>
+
+  <button type="submit">Battle!!!</button>
+</form>
         </form>
         <p id="message" role="status" aria-live="polite"></p>
         <p id="count">0 battles</p>
